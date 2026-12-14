@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Learn data structures and algorithms with Python examples, interactive traces, and interview drills.">
+<title>DSA Field Guide</title>
+<style>
+:root{color-scheme:light;--ink:#19243b;--muted:#52617a;--blue:#284ec5;--line:#dbe3f0;--paper:#f6f8fc;--white:#fff;--pale:#edf2ff;--green:#12694f;font:16px/1.58 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}button,input,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button:disabled{cursor:default;opacity:.5}a{color:var(--blue)}:focus-visible{outline:3px solid #6588ff;outline-offset:3px}h1,h2,h3,p{margin:0 0 .7rem}h1,h2,h3{line-height:1.12;letter-spacing:-.045em}h2{font-size:clamp(1.8rem,4vw,2.55rem)}h3{font-size:1.25rem}ul,ol{padding-left:1.4rem}ul li,ol li{margin:.3rem 0}[hidden]{display:none!important}
+.top{background:var(--white);border-bottom:1px solid var(--line)}.wrap{width:min(1180px,calc(100% - 2.5rem));margin:auto}.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:69px}.brand{display:flex;align-items:center;gap:.65rem;font-weight:800;text-decoration:none;color:var(--ink)}.brand span{display:grid;place-items:center;background:var(--blue);color:white;width:2rem;height:2rem;border-radius:.55rem;font:700 .75rem ui-monospace,monospace}.top nav{display:flex;gap:1.4rem}.top nav a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:650}.top nav a:hover{color:var(--blue)}.hero{border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 88% 16%,#dce7ff,transparent 65%),#f9fbff}.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,5vw,5rem);align-items:center;padding:clamp(2.4rem,6vw,5rem) 0}.eyebrow{color:var(--blue);font:750 .76rem/1.5 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;margin-bottom:.8rem}.hero h1{font-size:clamp(2.8rem,6.6vw,5.6rem);letter-spacing:-.078em;line-height:.97;margin-bottom:1.2rem}.hero h1 span{color:var(--blue)}.intro{max-width:37rem;color:var(--muted);font-size:1.12rem}.actions,.controls,.chips{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.actions{margin-top:1.35rem}.btn,button{display:inline-flex;align-items:center;justify-content:center;padding:.54rem .85rem;border:1px solid var(--line);border-radius:.55rem;background:var(--white);font-weight:650;text-decoration:none;font-size:.9rem}.btn:hover,button:not(:disabled):hover{border-color:var(--blue)}.primary{color:white;background:var(--blue);border-color:var(--blue)}.hero-visual{background:#17233e;color:#f3f6ff;border-radius:1.15rem;padding:clamp(1.1rem,3vw,1.8rem);box-shadow:0 18px 40px #24408624}.visual-top{display:flex;justify-content:space-between;gap:.7rem;align-items:center;color:#c8d5f7;font: .78rem ui-monospace,monospace}.visual-top strong{color:#fff}.hero-array{display:grid;grid-template-columns:repeat(7,1fr);gap:.35rem;margin:1.4rem 0 1rem}.hero-array span{border:1px solid #425173;border-radius:.45rem;padding:.6rem .08rem;text-align:center;color:#ccd6ed;font:700 clamp(.75rem,2vw,1rem) ui-monospace,monospace}.hero-array .mid{background:#97aeff;color:#122146;border-color:#97aeff}.hero-array .goal{border-color:#a3ddc2;color:#c3f7e3}.hero-visual p{margin:0;color:#d9e1f5;font-size:.93rem}.hero-visual code{color:#b8caff}
+main{padding:2.2rem 0 4rem}.study-grid{display:grid;grid-template-columns:14.4rem minmax(0,1fr);gap:1.5rem;align-items:start}.sidebar{position:sticky;top:1rem;padding:1rem}.panel,.sidebar{background:var(--white);border:1px solid var(--line);border-radius:.9rem}.sidebar nav{display:grid;gap:.25rem;margin:.4rem 0 1.2rem}.sidebar a{padding:.43rem .57rem;border-radius:.42rem;text-decoration:none;color:var(--ink);font-weight:600;font-size:.91rem}.sidebar a:hover,.sidebar a[aria-current]{background:var(--pale);color:var(--blue)}.sidebar h2{font-size:1rem;letter-spacing:0}.sidebar p,.subtle{color:var(--muted);font-size:.9rem}.sidebar progress{width:100%;height:.65rem;accent-color:var(--blue)}.sidebar .progress-copy{margin:0}.main-col{display:grid;gap:1.2rem;min-width:0}.panel{padding:clamp(1rem,3vw,1.65rem);min-width:0;scroll-margin-top:1rem}.panel>p:not(.eyebrow){color:var(--muted)}.toolbar{margin:1.15rem 0}.field{display:grid;gap:.28rem;font-size:.87rem;font-weight:650;min-width:0}.toolbar .field{flex:1;min-width:10rem}input,select{width:100%;border:1px solid #aebcd4;border-radius:.5rem;padding:.55rem .65rem;background:white;min-width:0}.filter[aria-pressed=true]{background:var(--pale);border-color:#adbef8;color:#2346aa}.count{margin:.85rem 0 .4rem}.course-group{margin-top:1.4rem}.course-group h3{margin-bottom:.7rem}.lesson-list{display:grid;gap:.5rem}.lesson{border:1px solid var(--line);border-radius:.55rem;scroll-margin-top:.7rem}.lesson summary{padding:.72rem .8rem;font-weight:720}.lesson summary:hover{background:var(--paper)}.lesson summary small{color:var(--green);margin-left:.45rem}.lesson-body{padding:.2rem .85rem .95rem}.metric{display:inline-block;border-radius:.35rem;margin:0 0 .7rem;background:var(--pale);color:#2346aa;padding:.25rem .48rem;font:650 .84rem/1.5 ui-monospace,monospace}.lesson-body dt{font-weight:730}.lesson-body dd{margin:0 0 .64rem;color:var(--muted)}pre{background:#18243d;color:#e6edff;border-radius:.65rem;padding:.9rem;overflow:auto;font: .86rem/1.6 ui-monospace,monospace;margin:.65rem 0;tab-size:4}code{font-family:ui-monospace,monospace}.lesson-body label{display:flex;align-items:center;gap:.5rem;margin-top:.8rem;font-size:.9rem;font-weight:650}.lesson-body input,.drill input{width:auto;accent-color:var(--blue)}
+.lab-form{display:grid;grid-template-columns:1fr 1.25fr .55fr;gap:.7rem;margin:1rem 0}.lab-form .wide{grid-column:span 2}.stage{background:#192640;color:#edf2ff;border-radius:.75rem;padding:1rem;margin:.85rem 0;min-height:10rem}.stage p{margin:.65rem 0 0;color:#d5def1}.stage .subtle{color:#c2d0f1}.cells{display:flex;gap:.42rem;flex-wrap:wrap;padding:.25rem 0}.cell{display:grid;place-items:center;min-width:2.65rem;border:1px solid #536384;border-radius:.4rem;padding:.38rem .45rem;font:700 .92rem/1.2 ui-monospace,monospace}.cell small{font-size:.67rem;color:inherit;opacity:.8;margin-top:.25rem}.cell.active{background:#a4b7ff;color:#112149;border-color:#a4b7ff}.cell.visited{border-color:#9cd9bb;color:#b3efce}.tree{display:grid;gap:.38rem;margin:.25rem 0;overflow:auto}.tree-row{display:flex;justify-content:space-around;gap:.3rem}.tree .cell{min-width:1.55rem;padding:.38rem .24rem}.stat{color:var(--muted);font-size:.9rem}.matrix{overflow:auto;margin:.8rem 0}.matrix table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:520px}.matrix th,.matrix td{text-align:left;border-bottom:1px solid var(--line);padding:.55rem .62rem}.matrix thead{background:var(--pale)}.matrix tr:nth-child(even) td{background:#f8faff}
+.drill{border:1px solid var(--line);border-radius:.65rem;padding:1rem;margin:1rem 0}.drill fieldset{border:0;padding:0;margin:.8rem 0;min-width:0}.drill legend{font-weight:750}.drill label{display:flex;gap:.5rem;padding:.35rem .45rem;margin:.22rem 0;border-radius:.35rem;background:var(--paper)}.drill .feedback{margin:.75rem 0 0;font-weight:650}.exercise{border-top:1px solid var(--line);padding:.8rem 0 .35rem}.exercise summary{font-weight:700}.exercise p{margin:.44rem 0}.footer{padding:1.2rem 0 2rem;color:var(--muted);border-top:1px solid var(--line)}.skip{position:absolute;left:1rem;top:-10rem;background:white;padding:.6rem}.skip:focus{top:.4rem;z-index:3}.error{color:#a6253b}.stage .error{color:#ffc2ca}
+@media(max-width:900px){.study-grid{grid-template-columns:11rem minmax(0,1fr);gap:.85rem}.lab-form{grid-template-columns:1fr 1fr}.lab-form .wide{grid-column:auto}.lab-form #algo-field{grid-column:1/-1}}@media(max-width:670px){.wrap{width:calc(100% - 1.25rem)}.hero .wrap,.study-grid{grid-template-columns:1fr}.hero .wrap{gap:1.5rem}.sidebar{position:static;padding:.8rem}.sidebar nav{display:flex;flex-wrap:wrap;margin:.25rem 0 .65rem;gap:.12rem}.sidebar a{padding:.3rem .42rem}.top .wrap{min-height:58px}.top nav{gap:.64rem}.top nav a{font-size:.82rem}.brand{font-size:.92rem}main{padding-top:1rem}.intro{font-size:1rem}}
+@media(max-width:380px){.lab-form{grid-template-columns:1fr}.hero-array{gap:.25rem}.cell{min-width:2.1rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top"><div class="wrap">
+<a class="brand" href="#top"><span aria-hidden="true">DSA</span>Field Guide</a>
+<nav aria-label="Main navigation"><a href="#lessons">Lessons</a><a href="#lab">Visualizer</a><a href="#practice">Practice</a></nav>
+</div></header>
+<section class="hero" aria-labelledby="title"><div class="wrap">
+<div><p class="eyebrow">Data structures &amp; algorithms</p><h1 id="title">DSA Interview<br><span>Field Guide</span></h1>
+<p class="intro">Learn the techniques, step through the algorithms, and practice explaining your choices in Python.</p>
+<div class="actions"><a class="btn primary" href="#lessons">Explore lessons</a><a class="btn" href="#lab">Open visualizer</a></div></div>
+<div class="hero-visual" role="img" aria-label="Binary search for 23. The middle value is 16, so the next search interval is the right half.">
+<div class="visual-top"><strong>binary_search</strong><span>target = 23</span></div>
+<div class="hero-array" aria-hidden="true"><span>2</span><span>5</span><span>8</span><span class="mid">16</span><span>19</span><span class="goal">23</span><span>31</span></div>
+<p><code>16 &lt; 23</code> · Discard the middle and everything to its left.</p>
+</div></div></section>
+<main id="main" class="wrap study-grid">
+<aside class="sidebar"><h2>Study guide</h2><nav aria-label="Study sections"><a href="#lab">Algorithm visualizer</a><a href="#lessons">Lesson library</a><a href="#reference">Quick reference</a><a href="#practice">Interview practice</a></nav>
+<h2>Lesson progress</h2><progress id="progress" value="0" max="1" aria-label="Reviewed lessons"></progress><p id="progress-copy" class="progress-copy" aria-live="polite"></p></aside>
+<div class="main-col">
+<section class="panel" id="lab" aria-labelledby="lab-title">
+<p class="eyebrow">Interactive</p><h2 id="lab-title">Algorithm visualizer</h2><p>Follow each comparison, swap, or visit. Change the input to see how the trace changes.</p>
+<form id="lab-form" class="lab-form">
+<label class="field" id="algo-field">Algorithm<select id="algorithm"></select></label>
+<label class="field" id="array-field">Input values<input id="array" value="2, 5, 8, 16, 19, 23, 31" autocomplete="off"></label>
+<label class="field" id="target-field">Target<input id="target" value="23" type="number" step="1"></label>
+</form>
+<p class="subtle" id="lab-help"></p>
+<div class="controls"><button type="submit" form="lab-form" class="primary">Load input</button><button type="button" id="sample">New example</button></div>
+<div class="stage" id="stage"></div>
+<div class="controls"><button id="restart">Restart</button><button id="prev">Previous</button><button id="next">Next step</button><button id="play">Play</button><span class="stat" id="step-count"></span></div>
+</section>
+<section class="panel" id="lessons" aria-labelledby="lessons-title">
+<p class="eyebrow">Learn</p><h2 id="lessons-title">Lesson library</h2><p>Each lesson gives you the core idea, complexity, and an interview pitfall.</p>
+<div class="toolbar"><label class="field">Find a topic<input id="search" type="search" placeholder="Try Lomuto, collisions, or right side view"></label></div>
+<div class="chips" id="filters" aria-label="Filter lessons"></div><p id="match-count" class="subtle count" aria-live="polite"></p><div id="lesson-list"></div>
+</section>
+<section class="panel" id="reference" aria-labelledby="reference-title">
+<p class="eyebrow">Review</p><h2 id="reference-title">Quick reference</h2><p>Space is auxiliary memory, including recursion where applicable. Bounds describe the variants taught here.</p><div id="tables"></div>
+</section>
+<section class="panel" id="practice" aria-labelledby="practice-title">
+<p class="eyebrow">Practice</p><h2 id="practice-title">Interview practice</h2><p>Say your approach out loud. Clarify input constraints, give a baseline solution, state your invariant, then dry-run a small edge case and analyze time and space.</p>
+<div class="drill" id="drill"></div><h3>Coding prompts</h3><div id="exercises"></div>
+</section>
+</div></main>
+<noscript><p class="wrap">Enable JavaScript to use the searchable lessons, visualizer, and practice questions.</p></noscript>
+<footer class="footer"><div class="wrap"><a href="#top">Back to top</a></div></footer>
+<script id="course-data" type="application/json">[{"id": "big-o", "group": "Foundations", "title": "Big O and amortized cost", "complexity": "O(1), O(log n), O(n), O(n log n), O(n²)", "idea": "Track how work and auxiliary memory grow with input size. Independent passes add. Nested work may multiply, but count the actual total iterations.", "pitfall": "Use worst-case bounds unless you name another case. A dynamic array append is O(1) amortized over many appends, while a resizing append can take O(n).", "example": "A loop that halves n runs O(log n). Two separate loops over n items run O(n) together."}, {"id": "recursion", "group": "Foundations", "title": "Recursion and the call stack", "complexity": "Space O(depth), plus any extra allocations", "idea": "Give each call a base case and a smaller subproblem. Draw the return values to see what each stack frame contributes.", "pitfall": "Python's recursion depth is limited. Use an explicit stack for deep trees or mazes. Slicing at each recursive call can add extra time and memory.", "example": "Factorial needs O(n) calls. A recursive traversal of a skewed tree needs O(n) frames."}, {"id": "invariants", "group": "Foundations", "title": "Loop invariants and dry runs", "complexity": "Proof technique", "idea": "State something true before each iteration, show the update preserves it, and connect it to the result at termination.", "pitfall": "Test empty and singleton inputs, duplicates, boundary hits, and an absent target. Also explain why the loop must stop.", "example": "Insertion sort maintains a sorted prefix. Lower bound maintains that all indices before lo are too small."}, {"id": "linear", "group": "Searching", "title": "Linear search", "complexity": "Best O(1) · worst O(n) · space O(1)", "idea": "Inspect values in order and return the first matching index. Works on unsorted input and streams.", "pitfall": "Agree on whether to return an index, a boolean, or all matches.", "example": "In [8, 3, 4, 3], searching for 3 returns index 1.", "code": "def linear_search(a, target):\n    for i, value in enumerate(a):\n        if value == target:\n            return i\n    return -1"}, {"id": "jump", "group": "Searching", "title": "Jump search", "complexity": "Best O(1) · worst O(√n) · space O(1)", "idea": "On an ascending random-access array, hop in blocks of about √n. When a block's last value reaches or exceeds the target, scan inside that block.", "pitfall": "Clamp the final block end to n and handle empty input before indexing. Binary search uses fewer comparisons asymptotically on arrays.", "example": "With block size 3 and target 10 in [1, 3, 5, 8, 10, 13, 16, 21, 34], scan the second block.", "code": "from math import isqrt\n\ndef jump_search(a, target):\n    n = len(a)\n    if not n:\n        return -1\n    width = isqrt(n)\n    start = 0\n    end = min(width, n)\n    while a[end - 1] \u003c target:\n        start = end\n        if start == n:\n            return -1\n        end = min(start + width, n)\n    for i in range(start, end):\n        if a[i] == target:\n            return i\n        if a[i] > target:\n            break\n    return -1"}, {"id": "binary", "group": "Searching", "title": "Binary search", "complexity": "Best O(1) · worst O(log n) · space O(1)", "idea": "On an ascending array, compare the midpoint to the target and discard the half that cannot contain it.", "pitfall": "Use consistent interval boundaries. The closed interval version below can return any matching index when duplicates exist.", "example": "Search 23 in [2, 5, 8, 16, 19, 23, 31]. Midpoint 16 eliminates indices 0 through 3.", "code": "def binary_search(a, target):\n    lo, hi = 0, len(a) - 1\n    while lo \u003c= hi:\n        mid = lo + (hi - lo) // 2\n        if a[mid] == target:\n            return mid\n        if a[mid] \u003c target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1"}, {"id": "bounds", "group": "Searching", "title": "Lower bound and upper bound", "complexity": "Time O(log n) · space O(1)", "idea": "Lower bound finds the first index with value ≥ target. Upper bound finds the first index with value > target. Their difference counts matches.", "pitfall": "Use a half-open interval [lo, hi). The answer can be n. Python's bisect_left and bisect_right implement these boundaries.", "example": "For [1, 4, 4, 4, 9] and target 4, the lower bound is 1 and the upper bound is 4.", "code": "def lower_bound(a, target):\n    lo, hi = 0, len(a)\n    while lo \u003c hi:\n        mid = lo + (hi - lo) // 2\n        if a[mid] \u003c target:  # Use \u003c= here for upper_bound.\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo"}, {"id": "answer-search", "group": "Searching", "title": "Binary search on the answer", "complexity": "O(log R) predicate calls over R integer candidates", "idea": "Build a monotonic predicate so the answers go from false to true. Search for the first true candidate.", "pitfall": "Multiply the number of calls by the predicate's cost. Check that the chosen upper endpoint is feasible, or explicitly support no solution.", "example": "To minimize shipping capacity with a fixed day limit, greedily count days for a candidate capacity. Larger capacities stay feasible.", "code": "def first_feasible(lo, hi, feasible):\n    # Search an inclusive interval, or return None.\n    if lo > hi or not feasible(hi):\n        return None\n    while lo \u003c hi:\n        mid = (lo + hi) // 2\n        if feasible(mid):\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo"}, {"id": "stability", "group": "Sorting", "title": "Stability, in-place, and comparison bounds", "complexity": "Comparison sorting needs Ω(n log n) worst-case comparisons", "idea": "Stable sorting preserves the input order of records with equal keys. In-place usually means constant auxiliary array storage, with recursion space stated separately when relevant.", "pitfall": "Python sorted returns a new list and list.sort mutates the list. Both are stable. Counting sort bypasses the comparison lower bound by using integer keys as indices.", "example": "[(2, A), (1, X), (2, B)] becomes [(1, X), (2, A), (2, B)] with a stable sort."}, {"id": "bubble", "group": "Sorting", "title": "Bubble sort", "complexity": "Best O(n) · avg/worst O(n²) · space O(1) · stable", "idea": "Swap adjacent inversions. Each pass moves the largest remaining value to its final position.", "pitfall": "Use strict > to preserve ties and exit early if a pass swaps nothing.", "example": "[3, 1, 2] becomes [1, 3, 2], then [1, 2, 3] on the first pass.", "code": "def bubble_sort(a):\n    for end in range(len(a) - 1, 0, -1):\n        changed = False\n        for j in range(end):\n            if a[j] > a[j + 1]:\n                a[j], a[j + 1] = a[j + 1], a[j]\n                changed = True\n        if not changed:\n            break\n    return a"}, {"id": "selection", "group": "Sorting", "title": "Selection sort", "complexity": "Best/avg/worst O(n²) · space O(1) · usually unstable", "idea": "Find the minimum in the suffix and swap it into the next prefix position. Uses O(n) swaps.", "pitfall": "A long-distance swap can reverse equal keys. Shifting instead of swapping can make a stable variant with more writes.", "example": "[2A, 2B, 1] becomes [1, 2B, 2A] after the first swap.", "code": "def selection_sort(a):\n    for i in range(len(a)):\n        smallest = i\n        for j in range(i + 1, len(a)):\n            if a[j] \u003c a[smallest]:\n                smallest = j\n        a[i], a[smallest] = a[smallest], a[i]\n    return a"}, {"id": "insertion", "group": "Sorting", "title": "Insertion sort", "complexity": "Best O(n) · avg/worst O(n²) · space O(1) · stable", "idea": "Insert the next item into a sorted prefix by shifting larger keys right. Efficient on small or nearly sorted inputs.", "pitfall": "Shift only when the key to the left is strictly greater to keep equal keys in order.", "example": "[1, 4, 7, 3] shifts 7 and 4, then inserts 3 at index 1.", "code": "def insertion_sort(a):\n    for i in range(1, len(a)):\n        key = a[i]\n        j = i\n        while j > 0 and a[j - 1] > key:\n            a[j] = a[j - 1]\n            j -= 1\n        a[j] = key\n    return a"}, {"id": "merge", "group": "Sorting", "title": "Merge sort", "complexity": "Best/avg/worst O(n log n) · space O(n) · stable", "idea": "Split into halves, sort each half, and merge by taking the smaller front item.", "pitfall": "Take from the left half on ties for stability. A standard array implementation uses a temporary buffer.", "example": "Merge [1, 5] and [2, 4] by taking 1, 2, 4, then the remaining 5.", "code": "def merge_sort(a):\n    if len(a) \u003c 2:\n        return list(a)\n    mid = len(a) // 2\n    left, right = merge_sort(a[:mid]), merge_sort(a[mid:])\n    result = []\n    i = j = 0\n    while i \u003c len(left) and j \u003c len(right):\n        if left[i] \u003c= right[j]:\n            result.append(left[i])\n            i += 1\n        else:\n            result.append(right[j])\n            j += 1\n    result.extend(left[i:])\n    result.extend(right[j:])\n    return result"}, {"id": "lomuto", "group": "Sorting", "title": "Quicksort · Lomuto partition", "complexity": "Best/avg O(n log n) · worst O(n²) · unstable", "idea": "Use the last value as pivot. Maintain a prefix of values ≤ pivot, then swap the pivot into its final index p.", "pitfall": "Recurse on [lo, p−1] and [p+1, hi]. Fixed endpoint pivots on sorted data and two-way Lomuto on all-equal data can yield O(n) stack depth. Typical balanced stack depth is O(log n).", "example": "Partition [4, 1, 3, 2] around 2 to get [1, 2, 3, 4] for this example.", "code": "def quicksort_lomuto(a):\n    def sort(lo, hi):\n        if lo >= hi:\n            return\n        pivot = a[hi]\n        p = lo\n        for j in range(lo, hi):\n            if a[j] \u003c= pivot:\n                a[p], a[j] = a[j], a[p]\n                p += 1\n        a[p], a[hi] = a[hi], a[p]\n        sort(lo, p - 1)\n        sort(p + 1, hi)\n\n    sort(0, len(a) - 1)\n    return a"}, {"id": "hoare", "group": "Sorting", "title": "Quicksort · Hoare partition", "complexity": "Best/avg O(n log n) · worst O(n²) · unstable", "idea": "Move pointers in from both ends until they find values on the wrong side, then swap. Return the boundary when pointers meet or cross.", "pitfall": "Recurse on [lo, j] and [j+1, hi]. The split index j is a boundary and the pivot need not end there. Stack space is O(log n) for balanced splits and O(n) worst case.", "example": "With [4, 1, 3, 2] and midpoint pivot 1, swap 4 and 1, then split after index 0.", "code": "def quicksort_hoare(a):\n    def partition(lo, hi):\n        pivot = a[(lo + hi) // 2]\n        i, j = lo - 1, hi + 1\n        while True:\n            i += 1\n            while a[i] \u003c pivot:\n                i += 1\n            j -= 1\n            while a[j] > pivot:\n                j -= 1\n            if i >= j:\n                return j\n            a[i], a[j] = a[j], a[i]\n\n    def sort(lo, hi):\n        if lo \u003c hi:\n            j = partition(lo, hi)\n            sort(lo, j)\n            sort(j + 1, hi)\n\n    sort(0, len(a) - 1)\n    return a"}, {"id": "three-way", "group": "Sorting", "title": "Quicksort · three-way partition", "complexity": "All equal O(n) · avg O(n log n) · worst O(n²) · unstable", "idea": "Partition into \u003c pivot, = pivot, and > pivot. Recurse only on the outer ranges. This is also the Dutch national flag pattern.", "pitfall": "After swapping a value with the right boundary, inspect the incoming value at the same scan position. Random pivots reduce the chance of lopsided splits, with no worst-case guarantee.", "example": "[2, 3, 2, 1, 2] partitions into [1], [2, 2, 2], [3].", "code": "def quicksort_three_way(a):\n    def sort(lo, hi):\n        if lo >= hi:\n            return\n        pivot = a[(lo + hi) // 2]\n        lt, i, gt = lo, lo, hi\n        while i \u003c= gt:\n            if a[i] \u003c pivot:\n                a[lt], a[i] = a[i], a[lt]\n                lt += 1\n                i += 1\n            elif a[i] > pivot:\n                a[i], a[gt] = a[gt], a[i]\n                gt -= 1\n            else:\n                i += 1\n        sort(lo, lt - 1)\n        sort(gt + 1, hi)\n\n    sort(0, len(a) - 1)\n    return a"}, {"id": "heap-sort", "group": "Sorting", "title": "Heapsort", "complexity": "Avg/worst O(n log n) · space O(1) with iterative sift · unstable", "idea": "Build a max-heap in O(n), swap its root with the last item in the heap, shrink the heap, and sift the replacement down.", "pitfall": "The sorted suffix is outside the active heap. Heap order only constrains parents and children.", "example": "From [8, 5, 3, 1], move 8 to the end and repair the prefix to [5, 1, 3].", "code": "def heapsort(a):\n    def sift(root, size):\n        while 2 * root + 1 \u003c size:\n            child = 2 * root + 1\n            if child + 1 \u003c size and a[child + 1] > a[child]:\n                child += 1\n            if a[root] >= a[child]:\n                break\n            a[root], a[child] = a[child], a[root]\n            root = child\n\n    for root in range(len(a) // 2 - 1, -1, -1):\n        sift(root, len(a))\n    for end in range(len(a) - 1, 0, -1):\n        a[0], a[end] = a[end], a[0]\n        sift(0, end)\n    return a"}, {"id": "counting", "group": "Sorting", "title": "Counting sort · frequency rewrite", "complexity": "Time O(n+k) · space O(k) · loses record order if used as key-only rewrite", "idea": "Count occurrences in a bounded integer range, then write each key back in ascending order. Offset by the smallest key to support negatives.", "pitfall": "k is max−min+1, not the number of distinct keys. This version reconstructs keys and drops record identities. A forward placement variant using decrementing end positions can preserve records but reverse ties.", "example": "[-2, 1, -2, 0] yields counts [2, 0, 1, 1] for keys −2 through 1.", "code": "def counting_sort(a):\n    if not a:\n        return a\n    low, high = min(a), max(a)\n    counts = [0] * (high - low + 1)\n    for value in a:\n        counts[value - low] += 1\n    i = 0\n    for offset, count in enumerate(counts):\n        for _ in range(count):\n            a[i] = low + offset\n            i += 1\n    return a"}, {"id": "counting-stable", "group": "Sorting", "title": "Counting sort · stable placement", "complexity": "Time O(n+k) · space O(n+k) · stable", "idea": "Use prefix sums of frequencies as exclusive end positions in the output. Visit input records right to left, decrement the key's end, and place the record there.", "pitfall": "With exclusive ends, scanning left to right reverses the ties. Alternatively, scan left to right using starting positions that increment.", "example": "[(2, A), (1, X), (2, B)] produces [(1, X), (2, A), (2, B)].", "code": "def stable_counting_sort(records):\n    # Every record is a (key, label) pair with an integer key.\n    if not records:\n        return []\n    low = min(key for key, _ in records)\n    high = max(key for key, _ in records)\n    ends = [0] * (high - low + 1)\n    for key, _ in records:\n        ends[key - low] += 1\n    for i in range(1, len(ends)):\n        ends[i] += ends[i - 1]\n    result = [None] * len(records)\n    for record in reversed(records):\n        offset = record[0] - low\n        ends[offset] -= 1\n        result[ends[offset]] = record\n    return result"}, {"id": "counting-unstable", "group": "Sorting", "title": "Counting sort · unstable record placement", "complexity": "Time O(n+k) · space O(n+k) · unstable", "idea": "Compute exclusive end positions for each key. Scan the records left to right, decrementing the matching end before each placement. Each group fills from right to left.", "pitfall": "Sorting by key alone can hide instability. Track record labels or original positions to see ties reverse.", "example": "[(2, A), (1, X), (2, B)] becomes [(1, X), (2, B), (2, A)].", "code": "def unstable_counting_sort(records):\n    # Every record is a (key, label) pair with an integer key.\n    if not records:\n        return []\n    low = min(key for key, _ in records)\n    high = max(key for key, _ in records)\n    ends = [0] * (high - low + 1)\n    for key, _ in records:\n        ends[key - low] += 1\n    for i in range(1, len(ends)):\n        ends[i] += ends[i - 1]\n    result = [None] * len(records)\n    for record in records:  # Left-to-right scan reverses ties.\n        offset = record[0] - low\n        ends[offset] -= 1\n        result[ends[offset]] = record\n    return result"}, {"id": "radix", "group": "Sorting", "title": "LSD radix sort", "complexity": "Time O(d(n+b)) · space O(n+b) · stable with stable passes", "idea": "Sort keys by one digit at a time, from least to most significant. b is the base and d is the digit count.", "pitfall": "Each digit pass must be stable so earlier digit order survives. The example handles nonnegative integers.", "example": "Sort [31, 12, 21] by ones to get [31, 21, 12], then by tens to get [12, 21, 31].", "code": "def radix_sort(a):\n    result = list(a)\n    if any(value \u003c 0 for value in result):\n        raise ValueError(\"Expected nonnegative integers\")\n    maximum = max(result, default=0)\n    place = 1\n    while maximum // place:\n        buckets = [[] for _ in range(10)]\n        for value in result:\n            buckets[(value // place) % 10].append(value)\n        result = [value for bucket in buckets for value in bucket]\n        place *= 10\n    return result"}, {"id": "bucket", "group": "Sorting", "title": "Bucket sort", "complexity": "Expected O(n) with n well-distributed buckets · worst O(n²) with insertion inside buckets · space O(n)", "idea": "Distribute values into buckets, sort inside each bucket, and concatenate in bucket order.", "pitfall": "The expected bound assumes roughly uniform independent inputs. Stability depends on order-preserving distribution and a stable per-bucket sort.", "example": "Values in [0, 1) can go into n buckets using index floor(n × value).", "code": "def bucket_sort(a):\n    # Input values must be in [0, 1).\n    if not a:\n        return []\n    n = len(a)\n    buckets = [[] for _ in a]\n    for value in a:\n        if not 0 \u003c= value \u003c 1:\n            raise ValueError(\"Expected values in [0, 1)\")\n        buckets[min(n - 1, int(n * value))].append(value)\n    for bucket in buckets:\n        for i in range(1, len(bucket)):\n            value = bucket[i]\n            j = i\n            while j > 0 and bucket[j - 1] > value:\n                bucket[j] = bucket[j - 1]\n                j -= 1\n            bucket[j] = value\n    return [value for bucket in buckets for value in bucket]"}, {"id": "shell", "group": "Sorting", "title": "Shell sort", "complexity": "Gap-dependent · O(n²) worst case for halving gaps · space O(1) · unstable", "idea": "Run insertion sort on interleaved subsequences with decreasing gaps, finishing with gap 1.", "pitfall": "A bound relies on the chosen gap sequence. Long-range shifts can reorder equal keys.", "example": "For gap 3, indices 0, 3, 6 form one subsequence.", "code": "def shell_sort(a):\n    gap = len(a) // 2\n    while gap:\n        for i in range(gap, len(a)):\n            value = a[i]\n            j = i\n            while j >= gap and a[j - gap] > value:\n                a[j] = a[j - gap]\n                j -= gap\n            a[j] = value\n        gap //= 2\n    return a"}, {"id": "arrays", "group": "Data structures", "title": "Arrays and dynamic arrays", "complexity": "Index O(1) · search O(n) · append amortized O(1) · middle insert/delete O(n)", "idea": "Contiguous slots let you jump to an index directly. A dynamic array grows by occasionally allocating and copying into larger storage.", "pitfall": "Python list is a dynamic array of references. Inserting or popping at index 0 shifts remaining references.", "example": "Use a list for random access and end append/pop. Use deque for frequent operations at both ends."}, {"id": "linked", "group": "Data structures", "title": "Singly and doubly linked lists", "complexity": "Index/search O(n) · insert/delete O(1) with required node references", "idea": "Nodes hold values and links. A singly linked list has next pointers. A doubly linked list also links backward.", "pitfall": "Deleting from a singly linked list usually needs its predecessor. Saving the next node before changing current.next prevents losing the suffix.", "example": "Reverse 1 → 2 → 3 by moving each next pointer to the previous node.", "code": "class ListNode:\n    def __init__(self, value, next_node=None):\n        self.value = value\n        self.next = next_node\n\ndef reverse_list(head):\n    previous = None\n    while head:\n        following = head.next\n        head.next = previous\n        previous, head = head, following\n    return previous"}, {"id": "stack", "group": "Data structures", "title": "Stack · LIFO", "complexity": "Push/pop/peek O(1) amortized with a dynamic array", "idea": "The last item pushed is the first item popped. Use a stack for brackets, undo, and iterative DFS.", "pitfall": "Check for an empty stack before peeking or popping. In Python, list.append and list.pop implement the basic stack.", "example": "Push '(' and '['. On ']', pop '['. On ')', pop '('.", "code": "def brackets_are_valid(s):\n    opener = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    for char in s:  # s contains bracket characters only.\n        if char in opener:\n            if not stack or stack.pop() != opener[char]:\n                return False\n        else:\n            stack.append(char)\n    return not stack"}, {"id": "queue", "group": "Data structures", "title": "Queue and circular buffer · FIFO", "complexity": "Enqueue/dequeue O(1) with a deque or fixed-size ring buffer", "idea": "Insert at the back and remove from the front. A circular buffer wraps indices with modulo capacity.", "pitfall": "Track size or reserve one space so identical head and tail indices can distinguish full from empty. In Python use deque.popleft for BFS.", "example": "Queue [A, B], enqueue C, then dequeue A. The queue is now [B, C].", "code": "from collections import deque\n\nqueue = deque()\nqueue.append(\"A\")\nqueue.append(\"B\")\nfirst = queue.popleft()  # \"A\""}, {"id": "deque", "group": "Data structures", "title": "Deque", "complexity": "Add/remove either end O(1) · arbitrary index O(n) in Python deque worst case", "idea": "A double-ended queue supports adding and removing on both ends. Useful for windows and 0–1 BFS.", "pitfall": "A deque gives endpoint access efficiently. Use a list when frequent random indexing matters.", "example": "For a monotonic deque, remove stale indices at the front and dominated indices at the back."}, {"id": "hash", "group": "Data structures", "title": "Hash table · chaining and open addressing", "complexity": "Expected O(1) lookup/insert/delete · worst O(n)", "idea": "Hash a key to a bucket. Separate chaining holds multiple entries per bucket. Open addressing keeps entries in the table and probes other slots after a collision.", "pitfall": "Linear probing uses the next slot with wraparound. Quadratic probing and double hashing use other probe sequences. Open-address deletion commonly uses tombstones so lookups can continue. Resize to control load factor.", "example": "With key mod 5, keys 1 and 6 collide. Chaining puts both in bucket 1. Linear probing with slot 2 empty stores 6 there.", "code": "class ChainedMap:\n    def __init__(self, capacity=8):\n        self.buckets = [[] for _ in range(capacity)]\n\n    def set(self, key, value):\n        bucket = self.buckets[hash(key) % len(self.buckets)]\n        for i, (existing, _) in enumerate(bucket):\n            if existing == key:\n                bucket[i] = (key, value)\n                return\n        bucket.append((key, value))\n\n    def get(self, key, default=None):\n        bucket = self.buckets[hash(key) % len(self.buckets)]\n        for existing, value in bucket:\n            if existing == key:\n                return value\n        return default\n\n# This fixed-capacity example illustrates chaining.\n# A general-purpose hash map also resizes as its load grows."}, {"id": "set-map", "group": "Data structures", "title": "Sets, maps, and frequency counters", "complexity": "Expected O(1) membership · O(n) to count n items", "idea": "Sets store unique keys. Maps associate keys with values. Use a frequency map for duplicates, anagrams, and complements.", "pitfall": "Map and set keys must be hashable. Count occurrences when duplicates matter rather than losing them in a set.", "example": "In Two Sum with target 9, seeing 7 completes the pair if 2 was already stored.", "code": "def two_sum(a, target):\n    index = {}\n    for i, value in enumerate(a):\n        needed = target - value\n        if needed in index:\n            return index[needed], i\n        index[value] = i\n    return None"}, {"id": "trees", "group": "Data structures", "title": "Trees and binary trees", "complexity": "Traversal O(n) · DFS stack O(h) · BFS queue O(w)", "idea": "A rooted tree has parents and children. A binary tree gives each node at most two children. h is height and w is maximum width.", "pitfall": "Complete means all levels filled except possibly the last, which fills left to right. Perfect means every internal node has two children and leaves have the same depth. A balanced search tree keeps height logarithmic.", "example": "A root with children 9 and 2 is a binary tree even though it violates BST ordering for root 5."}, {"id": "bst", "group": "Data structures", "title": "Binary search tree · BST", "complexity": "Search/insert/delete O(h) · balanced O(log n) · skewed O(n)", "idea": "Under a distinct-key policy, every left subtree value is smaller and every right subtree value is larger. Inorder produces ascending keys.", "pitfall": "Validate with inherited bounds. For two-child deletion, replace with the right subtree's minimum or left subtree's maximum, then remove that replacement node. Define a duplicate policy upfront.", "example": "Insert 8, 3, 10, 1, 6. Min follows left links to 1 and max follows right links to 10.", "code": "class Node:\n    def __init__(self, value):\n        self.val = value\n        self.left = self.right = None\n\ndef insert(root, key):\n    # Ignore duplicates. Assign root = insert(root, key).\n    if root is None:\n        return Node(key)\n    node = root\n    while node.val != key:\n        side = \"left\" if key \u003c node.val else \"right\"\n        child = getattr(node, side)\n        if child is None:\n            setattr(node, side, Node(key))\n            break\n        node = child\n    return root\n\ndef find(root, key):\n    while root and root.val != key:\n        root = root.left if key \u003c root.val else root.right\n    return root\n\ndef get_min(root):\n    while root and root.left:\n        root = root.left\n    return root.val if root else None\n\ndef get_max(root):\n    while root and root.right:\n        root = root.right\n    return root.val if root else None\n\ndef delete(root, key):\n    # Assign root = delete(root, key). Stack space is O(h).\n    if root is None:\n        return None\n    if key \u003c root.val:\n        root.left = delete(root.left, key)\n    elif key > root.val:\n        root.right = delete(root.right, key)\n    else:\n        if root.left is None:\n            return root.right\n        if root.right is None:\n            return root.left\n        root.val = get_min(root.right)\n        root.right = delete(root.right, root.val)\n    return root"}, {"id": "heaps", "group": "Data structures", "title": "Min-heap and max-heap", "complexity": "Peek O(1) · push/pop O(log n) · bottom-up build O(n)", "idea": "A binary heap is a complete tree usually stored in an array. Index i has children 2i+1 and 2i+2 and parent (i−1)//2 for i > 0.", "pitfall": "A heap gives quick access to the extreme, while finding an arbitrary value can take O(n). Python heapq uses min-heaps. Negate numeric priorities for a portable max-heap pattern.", "example": "For kth largest, keep a min-heap of size k. The root is the kth largest once all values are processed.", "code": "from heapq import heapify, heappop, heappush\n\nvalues = [7, 2, 8, 3]\nheapify(values)\nminimum = heappop(values)  # 2\nheappush(values, 1)\n\nmax_heap = [-value for value in [7, 2, 8, 3]]\nheapify(max_heap)\nmaximum = -heappop(max_heap)  # 8"}, {"id": "trie", "group": "Data structures", "title": "Trie · prefix tree", "complexity": "Insert/search O(L) for L characters with expected O(1) child-map access", "idea": "Each edge represents a character. Share prefixes between words and mark terminal nodes.", "pitfall": "A prefix may exist even when it is absent as a whole word. Trie memory can be large with sparse child arrays.", "example": "Insert 'car' and 'cat'. Both share 'ca', which is only a word if marked terminal.", "code": "class Trie:\n    def __init__(self):\n        self.children = {}\n        self.terminal = False\n\n    def insert(self, word):\n        node = self\n        for char in word:\n            if char not in node.children:\n                node.children[char] = Trie()\n            node = node.children[char]\n        node.terminal = True\n\n    def walk(self, text):\n        node = self\n        for char in text:\n            node = node.children.get(char)\n            if node is None:\n                break\n        return node\n\n    def search(self, word):\n        node = self.walk(word)\n        return node is not None and node.terminal"}, {"id": "graphs", "group": "Data structures", "title": "Graphs and their representations", "complexity": "Adjacency list space O(V+E) · matrix O(V²)", "idea": "Vertices connect through directed or undirected edges. Add both directions when building an undirected adjacency list.", "pitfall": "A matrix offers O(1) edge checks. Lists let you iterate over neighbors in O(degree). Include isolated vertices when counting components.", "example": "In an undirected graph with edges A–B and A–C, A has neighbors B and C."}, {"id": "dsu", "group": "Data structures", "title": "Disjoint set union · union-find", "complexity": "Amortized O(α(n)) per operation with both optimizations · space O(n)", "idea": "Find a representative for each component. Union by size/rank and compress paths during find.", "pitfall": "Use DSU for incremental undirected connectivity or Kruskal's MST. Standard DSU cannot undo edge deletions directly.", "example": "Union(0,1), then union(1,2). Now find(0) equals find(2).", "code": "class DSU:\n    def __init__(self, n):\n        self.parent = list(range(n))\n        self.size = [1] * n\n\n    def find(self, x):\n        while x != self.parent[x]:\n            self.parent[x] = self.parent[self.parent[x]]\n            x = self.parent[x]\n        return x\n\n    def union(self, a, b):\n        a, b = self.find(a), self.find(b)\n        if a == b:\n            return False\n        if self.size[a] \u003c self.size[b]:\n            a, b = b, a\n        self.parent[b] = a\n        self.size[a] += self.size[b]\n        return True"}, {"id": "bfs", "group": "Traversals", "title": "Breadth-first search · level order · #102", "complexity": "Graph O(V+E) time and O(V) space · tree O(n) time and O(w) queue space", "idea": "Use a FIFO queue to process nodes layer by layer. Snapshot the queue length at the start of a level to collect that level.", "pitfall": "For graphs and grids, mark visited when enqueuing to avoid duplicate work. BFS gives shortest distances by number of edges in unweighted graphs.", "example": "For root 8 with children 3 and 10 and 3's child 6, level order is [[8], [3, 10], [6]].", "code": "from collections import deque\n\ndef level_order(root):\n    if root is None:\n        return []\n    queue = deque([root])\n    result = []\n    while queue:\n        row = []\n        for _ in range(len(queue)):\n            node = queue.popleft()\n            row.append(node.val)\n            if node.left:\n                queue.append(node.left)\n            if node.right:\n                queue.append(node.right)\n        result.append(row)\n    return result\n\ndef bfs_distances(adj, start):\n    distance = {start: 0}\n    queue = deque([start])\n    while queue:\n        node = queue.popleft()\n        for neighbor in adj.get(node, ()):\n            if neighbor not in distance:\n                distance[neighbor] = distance[node] + 1\n                queue.append(neighbor)\n    return distance"}, {"id": "dfs", "group": "Traversals", "title": "Depth-first search · recursion or stack", "complexity": "Graph O(V+E) time and O(V) space with visited-on-push · tree O(n) time and O(h) stack", "idea": "Follow a branch before exploring siblings. Use recursion or an explicit stack. For binary trees, push the right child before the left to visit left first.", "pitfall": "Graph cycles require visited tracking. Marking on push avoids duplicates. Exact recursive DFS order on a graph can require stack frames that retain neighbor iterators.", "example": "To count islands, start DFS or BFS from each unvisited land cell and mark its connected component.", "code": "def preorder_iterative(root):\n    if root is None:\n        return []\n    stack = [root]\n    order = []\n    while stack:\n        node = stack.pop()\n        order.append(node.val)\n        if node.right:\n            stack.append(node.right)\n        if node.left:\n            stack.append(node.left)\n    return order\n\ndef reachable(adj, start):\n    stack = [start]\n    seen = {start}\n    while stack:\n        for neighbor in adj.get(stack.pop(), ()):\n            if neighbor not in seen:\n                seen.add(neighbor)\n                stack.append(neighbor)\n    return seen"}, {"id": "orders", "group": "Traversals", "title": "Preorder #144, inorder #94, postorder #145", "complexity": "Time O(n) · stack O(h) excluding output", "idea": "Preorder is node-left-right. Inorder is left-node-right. Postorder is left-right-node. The name indicates when you process the node.", "pitfall": "Inorder sorts values only when the input is a BST. Postorder is useful when the parent needs results from both children.", "example": "For root 8, left 3, right 10, with right child 6 under 3, preorder is [8, 3, 6, 10], inorder [3, 6, 8, 10], postorder [6, 3, 10, 8].", "code": "def traverse(root, order=\"in\"):\n    if order not in (\"pre\", \"in\", \"post\"):\n        raise ValueError(\"Expected pre, in, or post\")\n    values = []\n    def visit(node):\n        if node is None:\n            return\n        if order == \"pre\":\n            values.append(node.val)\n        visit(node.left)\n        if order == \"in\":\n            values.append(node.val)\n        visit(node.right)\n        if order == \"post\":\n            values.append(node.val)\n    visit(root)\n    return values"}, {"id": "right-side", "group": "Traversals", "title": "Binary Tree Right Side View · #199", "complexity": "Time O(n) · BFS O(w) or DFS O(h), excluding output", "idea": "Take the last node on each level of a left-to-right BFS, or the first node reached at each depth in a right-first DFS.", "pitfall": "Visible means one node per depth. If a deeper right branch runs out, a node in the left subtree can still be visible.", "example": "For 8 with children 3 and 10, and 3 with child 6, the view is [8, 10, 6].", "code": "def right_side_view(root):\n    result = []\n\n    def visit(node, depth):\n        if node is None:\n            return\n        if depth == len(result):\n            result.append(node.val)\n        visit(node.right, depth + 1)\n        visit(node.left, depth + 1)\n\n    visit(root, 0)\n    return result"}, {"id": "zigzag", "group": "Traversals", "title": "Zigzag Level Order · #103", "complexity": "Time O(n) · queue O(w) excluding output", "idea": "BFS in a consistent child order, then reverse every other collected row. The root row starts left to right.", "pitfall": "Repeatedly inserting at the front of a Python list may make a level quadratic. Reverse once or use indexed writes.", "example": "Levels [[8], [3, 10], [1, 6, 14]] become [[8], [10, 3], [1, 6, 14]].", "code": "# Uses level_order from the BFS lesson.\ndef zigzag_level_order(root):\n    levels = level_order(root)\n    for depth in range(1, len(levels), 2):\n        levels[depth].reverse()\n    return levels"}, {"id": "topological", "group": "Traversals", "title": "Topological sort · Kahn's algorithm", "complexity": "Time O(V+E) · space O(V) extra beyond adjacency", "idea": "In a directed graph, track indegrees and queue every vertex with zero remaining prerequisites. Remove outgoing edges as vertices are emitted.", "pitfall": "A full ordering exists only for a DAG. If fewer than V vertices are emitted, a directed cycle remains. Different valid orders may exist.", "example": "For A → C and B → C, both [A, B, C] and [B, A, C] work.", "code": "from collections import deque\n\ndef topo_sort(n, edges):\n    adj = [[] for _ in range(n)]\n    indegree = [0] * n\n    for source, dest in edges:\n        adj[source].append(dest)\n        indegree[dest] += 1\n    queue = deque(i for i in range(n) if indegree[i] == 0)\n    result = []\n    while queue:\n        node = queue.popleft()\n        result.append(node)\n        for child in adj[node]:\n            indegree[child] -= 1\n            if indegree[child] == 0:\n                queue.append(child)\n    return result if len(result) == n else None"}, {"id": "dijkstra", "group": "Traversals", "title": "Dijkstra's shortest path", "complexity": "O((V+E) log(V+E)) time and O(V+E) extra for lazy heap implementation", "idea": "Track best known distances. Pop the smallest candidate and relax its outgoing edges. Skip stale heap entries.", "pitfall": "Requires nonnegative edge weights. Use BFS for unit weights and another algorithm such as Bellman–Ford for negative edges.", "example": "If A → B costs 9, A → C costs 2, C → B costs 3, improve B to 5.", "code": "from heapq import heappop, heappush\n\ndef dijkstra(adj, start):\n    # Integer vertex labels and nonnegative weights.\n    distance = {start: 0}\n    heap = [(0, start)]\n    while heap:\n        cost, node = heappop(heap)\n        if cost != distance[node]:\n            continue\n        for neighbor, weight in adj.get(node, ()):\n            candidate = cost + weight\n            if candidate \u003c distance.get(neighbor, float(\"inf\")):\n                distance[neighbor] = candidate\n                heappush(heap, (candidate, neighbor))\n    return distance"}, {"id": "two-pointers", "group": "Interview patterns", "title": "Two pointers", "complexity": "Often time O(n) · space O(1)", "idea": "Move pointers based on a property that rules out candidates, such as ordering in a sorted array.", "pitfall": "State why moving one endpoint cannot skip a solution. If you sort an unsorted array first, include its cost and preserve original indices if required.", "example": "For sorted Two Sum, move left rightward if the sum is too small. Move right leftward if it is too large.", "code": "def sorted_two_sum(a, target):\n    left, right = 0, len(a) - 1\n    while left \u003c right:\n        total = a[left] + a[right]\n        if total == target:\n            return left, right\n        if total \u003c target:\n            left += 1\n        else:\n            right -= 1\n    return None"}, {"id": "sliding", "group": "Interview patterns", "title": "Sliding window · fixed and variable", "complexity": "Often time O(n) · extra space depends on window state", "idea": "Update state as elements enter and leave a contiguous interval. For fixed size, remove the old left element as you add a new right one. For variable size, shrink while invalid.", "pitfall": "The shrinking rule needs a structural guarantee. A positive-sum window rule can fail on mixed-sign inputs. Use prefix sums plus a map for exact sums with negatives.", "example": "Longest substring without repeats maintains a window with unique characters.", "code": "def longest_unique(s):\n    last = {}\n    left = best = 0\n    for right, char in enumerate(s):\n        left = max(left, last.get(char, -1) + 1)\n        last[char] = right\n        best = max(best, right - left + 1)\n    return best"}, {"id": "prefix", "group": "Interview patterns", "title": "Prefix sums and subarray counts", "complexity": "Build O(n) · range query O(1) · space O(n)", "idea": "Build prefix[i] as the sum of items before index i. The sum over [l,r) is prefix[r]−prefix[l].", "pitfall": "Seed a prefix-frequency map with {0: 1} for subarrays starting at index 0. Count prior prefix values of current−target.", "example": "For [2, −1, 3], prefix [0, 2, 1, 4] gives sum [1,3) = 4−2 = 2.", "code": "def subarray_sum_count(a, target):\n    counts = {0: 1}\n    total = result = 0\n    for value in a:\n        total += value\n        result += counts.get(total - target, 0)\n        counts[total] = counts.get(total, 0) + 1\n    return result"}, {"id": "monostack", "group": "Interview patterns", "title": "Monotonic stack · next greater element", "complexity": "Time O(n) · space O(n)", "idea": "Store unresolved indices. When a larger item arrives, pop smaller values and assign their next greater position.", "pitfall": "Use indices when answers depend on distances. Pop with strict \u003c for strictly greater. Each index is pushed once and popped at most once.", "example": "In [73, 74, 71, 75], waiting days are [1, 2, 1, 0].", "code": "def daily_temperatures(temperatures):\n    waits = [0] * len(temperatures)\n    unresolved = []\n    for i, value in enumerate(temperatures):\n        while unresolved and temperatures[unresolved[-1]] \u003c value:\n            j = unresolved.pop()\n            waits[j] = i - j\n        unresolved.append(i)\n    return waits"}, {"id": "monodeque", "group": "Interview patterns", "title": "Monotonic deque · sliding window maximum", "complexity": "Time O(n) · space O(k) excluding output", "idea": "Maintain decreasing values by removing dominated indices from the back. Expire out-of-window indices at the front. Read the max from the front.", "pitfall": "Remove indices ≤ i−k before reading an answer. Delay emitting until the first full window.", "example": "Window size 3 on [1, 3, 2, 5, 4] gives [3, 5, 5].", "code": "from collections import deque\n\ndef window_max(a, k):\n    if not 1 \u003c= k \u003c= len(a):\n        raise ValueError(\"Expected 1 \u003c= k \u003c= len(a)\")\n    queue = deque()\n    result = []\n    for i, value in enumerate(a):\n        while queue and queue[0] \u003c= i - k:\n            queue.popleft()\n        while queue and a[queue[-1]] \u003c= value:\n            queue.pop()\n        queue.append(i)\n        if i >= k - 1:\n            result.append(a[queue[0]])\n    return result"}, {"id": "stones", "group": "Interview patterns", "title": "Priority queue · Last Stone Weight", "complexity": "Time O(n log n) · space O(n)", "idea": "Build a max-heap. Repeatedly remove the two heaviest values and insert their difference when the weights differ.", "pitfall": "Track signs consistently if using Python's min-heap. Return zero if the heap is empty.", "example": "[2, 7, 4, 1, 8, 1] leaves weight 1.", "code": "from heapq import heapify, heappop, heappush\n\ndef last_stone_weight(stones):\n    heap = [-weight for weight in stones]\n    heapify(heap)\n    while len(heap) > 1:\n        first = -heappop(heap)\n        second = -heappop(heap)\n        if first != second:\n            heappush(heap, -(first - second))\n    return -heap[0] if heap else 0"}, {"id": "intervals", "group": "Interview patterns", "title": "Intervals and greedy merging", "complexity": "Time O(n log n) · result O(n)", "idea": "Sort intervals by start, then extend the last output interval if it overlaps the next. Otherwise start a new one.", "pitfall": "Clarify whether touching endpoints count as overlap. The example treats intervals as closed.", "example": "[[1, 3], [2, 6], [8, 10]] becomes [[1, 6], [8, 10]].", "code": "def merge_intervals(intervals):\n    result = []\n    for start, end in sorted(intervals):\n        if result and start \u003c= result[-1][1]:\n            result[-1][1] = max(result[-1][1], end)\n        else:\n            result.append([start, end])\n    return result"}, {"id": "backtracking", "group": "Interview patterns", "title": "Backtracking", "complexity": "Often exponential · recursion space O(depth) plus output", "idea": "Choose a candidate, explore, then undo the choice. Prune when a partial candidate cannot lead to a valid result.", "pitfall": "Save a copy of mutable paths when adding them to results. Subsets have 2ⁿ outputs and O(n2ⁿ) total output size in a list representation.", "example": "With [1, 2], choose or skip each item to get [], [1], [2], and [1, 2].", "code": "def subsets(a):\n    result = []\n    path = []\n\n    def visit(i):\n        if i == len(a):\n            result.append(path.copy())\n            return\n        visit(i + 1)\n        path.append(a[i])\n        visit(i + 1)\n        path.pop()\n\n    visit(0)\n    return result"}, {"id": "dp", "group": "Interview patterns", "title": "Dynamic programming", "complexity": "Usually states × transitions per state · space depends on stored states", "idea": "Define the state, base cases, and transition. Compute with memoized recursion or use a bottom-up order that respects dependencies.", "pitfall": "Explain why your state captures enough information. Rolling variables work only when old states are no longer needed.", "example": "For stairs with 1- or 2-step moves, ways(i) = ways(i−1) + ways(i−2), with ways(0) = ways(1) = 1.", "code": "def climb_stairs(n):\n    # n must be a nonnegative integer.\n    previous, current = 1, 1\n    for _ in range(2, n + 1):\n        previous, current = current, previous + current\n    return current"}]</script>
+<script>
+"use strict";
+
+const byId = id => document.getElementById(id);
+const lessons = JSON.parse(byId("course-data").textContent);
+const groups = [...new Set(lessons.map(lesson => lesson.group))];
+const make = (tag, content, className) => {
+  const element = document.createElement(tag);
+  if (content !== undefined) element.textContent = content;
+  if (className) element.className = className;
+  return element;
+};
+
+let reviewed = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem("dsa-field-guide-v1") || "[]");
+  if (Array.isArray(saved)) reviewed = new Set(saved.filter(id => lessons.some(lesson => lesson.id === id)));
+} catch {
+  // Progress still works for the current session.
+}
+
+function updateProgress() {
+  byId("progress").max = lessons.length;
+  byId("progress").value = reviewed.size;
+  byId("progress-copy").textContent = reviewed.size + " of " + lessons.length + " lessons reviewed";
+}
+
+let filter = "All topics";
+const filterButtons = new Map();
+const lessonCards = new Map();
+const groupSections = new Map();
+
+function filterLessons() {
+  const terms = byId("search").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let count = 0;
+  for (const [group, section] of groupSections) {
+    let visible = 0;
+    for (const lesson of lessons.filter(item => item.group === group)) {
+      const card = lessonCards.get(lesson.id);
+      const match = (filter === "All topics" || filter === group) &&
+        terms.every(term => card.dataset.search.includes(term));
+      card.hidden = !match;
+      if (match) visible++;
+    }
+    section.hidden = !visible;
+    count += visible;
+  }
+  for (const [name, button] of filterButtons) button.setAttribute("aria-pressed", name === filter);
+  byId("match-count").textContent = count ? count + (count === 1 ? " lesson" : " lessons") :
+    "No matching lessons. Try another keyword or select All topics.";
+}
+
+for (const name of ["All topics", ...groups]) {
+  const button = make("button", name, "filter");
+  button.type = "button";
+  button.addEventListener("click", () => {
+    filter = name;
+    filterLessons();
+  });
+  byId("filters").append(button);
+  filterButtons.set(name, button);
+}
+for (const group of groups) {
+  const section = make("section", undefined, "course-group");
+  const list = make("div", undefined, "lesson-list");
+  section.append(make("h3", group), list);
+  groupSections.set(group, section);
+  byId("lesson-list").append(section);
+
+  for (const lesson of lessons.filter(item => item.group === group)) {
+    const {id, title, complexity, idea, pitfall, example, code} = lesson;
+    const card = make("details", undefined, "lesson");
+    card.id = "topic-" + id;
+    card.dataset.search = [id, group, title, complexity, idea, pitfall, example].join(" ").toLowerCase();
+    const summary = make("summary", title);
+    const mark = make("small", "✓ Reviewed");
+    mark.hidden = !reviewed.has(id);
+    summary.append(mark);
+    const body = make("div", undefined, "lesson-body");
+    const explanation = make("dl");
+    for (const [label, text] of [["How it works", idea], ["Interview pitfall", pitfall], ["Example", example]]) {
+      explanation.append(make("dt", label), make("dd", text));
+    }
+    body.append(make("p", complexity, "metric"), explanation);
+    if (code) {
+      const details = make("details");
+      const pre = make("pre");
+      pre.tabIndex = 0;
+      pre.append(make("code", code));
+      details.append(make("summary", "Python implementation"), pre);
+      body.append(details);
+    }
+    const label = make("label");
+    const checkbox = make("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = reviewed.has(id);
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) reviewed.add(id);
+      else reviewed.delete(id);
+      mark.hidden = !checkbox.checked;
+      updateProgress();
+      try {
+        localStorage.setItem("dsa-field-guide-v1", JSON.stringify([...reviewed]));
+      } catch {
+        // Some browsers block storage for local files.
+      }
+    });
+    label.append(checkbox, "Mark as reviewed");
+    body.append(label);
+    card.append(summary, body);
+    list.append(card);
+    lessonCards.set(id, card);
+  }
+}
+byId("search").addEventListener("input", filterLessons);
+updateProgress();
+filterLessons();
+
+function openLessonFromHash() {
+  const hash = location.hash;
+  if (!hash.startsWith("#topic-")) return;
+  const card = lessonCards.get(hash.slice(7));
+  if (!card) return;
+  filter = "All topics";
+  byId("search").value = "";
+  filterLessons();
+  card.open = true;
+  requestAnimationFrame(() => card.scrollIntoView({block: "start"}));
+}
+window.addEventListener("hashchange", openLessonFromHash);
+openLessonFromHash();
+
+const options = {
+  "Search": [
+    ["linear", "Linear search"], ["jump", "Jump search"], ["binary", "Binary search"], ["bounds", "Lower bound"]
+  ],
+  "Sort": [
+    ["bubble", "Bubble sort"], ["selection", "Selection sort"], ["insertion", "Insertion sort"],
+    ["merge", "Merge sort"], ["lomuto", "Quicksort · Lomuto"], ["hoare", "Quicksort · Hoare"],
+    ["three-way", "Quicksort · three-way"], ["heap-sort", "Heapsort"],
+    ["counting-stable", "Counting sort · stable"], ["counting-unstable", "Counting sort · unstable placement"]
+  ],
+  "Tree": [
+    ["bfs", "BFS · level order"], ["preorder", "DFS · preorder"], ["inorder", "DFS · inorder"],
+    ["postorder", "DFS · postorder"], ["right-side", "Right side view"], ["zigzag", "Zigzag level order"]
+  ]
+};
+const algorithms = new Map();
+for (const [group, entries] of Object.entries(options)) {
+  const optgroup = make("optgroup");
+  optgroup.label = group;
+  for (const [id, label] of entries) {
+    algorithms.set(id, {group, label});
+    const item = make("option", label);
+    item.value = id;
+    optgroup.append(item);
+  }
+  byId("algorithm").append(optgroup);
+}
+byId("algorithm").value = "binary";
+
+function trace(kind, values, target) {
+  const group = algorithms.get(kind).group;
+  const a = values.map((value, index) => ({value, index}));
+  const frames = [];
+  const add = (message, active = [], visited = [], extra = "") => {
+    frames.push({message, active, visited, extra, cells: a.slice()});
+  };
+  const value = index => a[index].value;
+  const swap = (i, j) => {
+    [a[i], a[j]] = [a[j], a[i]];
+  };
+  add("Ready to trace " + algorithms.get(kind).label + ".");
+
+  if (group === "Search") {
+    let result = -1;
+    if (kind === "linear" || kind === "jump") {
+      let lo = 0;
+      const width = Math.max(1, Math.floor(Math.sqrt(a.length)));
+      let hi = kind === "linear" ? a.length : Math.min(width, a.length);
+      if (kind === "jump") {
+        while (lo < hi) {
+          add("Probe the end of the block [" + lo + ", " + (hi - 1) + "].", [hi - 1]);
+          if (value(hi - 1) >= target) break;
+          lo = hi;
+          hi = Math.min(lo + width, a.length);
+        }
+      }
+      for (let i = lo; i < hi; i++) {
+        add("Compare " + value(i) + " at index " + i + " with " + target + ".", [i]);
+        if (value(i) === target) {
+          result = i;
+          break;
+        }
+        if (kind === "jump" && value(i) > target) break;
+      }
+    } else if (kind === "bounds") {
+      let lo = 0;
+      let hi = a.length;
+      while (lo < hi) {
+        const mid = Math.floor((lo + hi) / 2);
+        const tooSmall = value(mid) < target;
+        add("Range [" + lo + ", " + hi + "). " + value(mid) + (tooSmall ?
+          " is too small. Move lo past mid." : " could be the lower bound. Set hi to mid."), [mid]);
+        if (tooSmall) lo = mid + 1;
+        else hi = mid;
+      }
+      add("Lower bound is index " + lo + (lo === a.length ? " (the end of the array)." : ", value " + value(lo) + "."), [], lo < a.length ? [lo] : []);
+      return frames;
+    } else {
+      let lo = 0;
+      let hi = a.length - 1;
+      while (lo <= hi) {
+        const mid = Math.floor((lo + hi) / 2);
+        const current = value(mid);
+        if (current === target) {
+          add("Index " + mid + " matches the target.", [mid]);
+          result = mid;
+          break;
+        }
+        add("Range [" + lo + ", " + hi + "]. " + current + (current < target ?
+          " is too small. Keep the right half." : " is too large. Keep the left half."), [mid]);
+        if (current < target) lo = mid + 1;
+        else hi = mid - 1;
+      }
+    }
+    add(result < 0 ? "Target absent. Return −1." : "Found " + target + " at index " + result + ".", [], result < 0 ? [] : [result]);
+    return frames;
+  }
+
+  if (group === "Tree") {
+    const visited = [];
+    const output = [];
+    const exists = i => i < a.length && value(i) !== null;
+    const format = () => "Output: " + JSON.stringify(output);
+    const visit = (i, depth) => {
+      if (!exists(i)) return;
+      if (kind === "preorder" || (kind === "right-side" && output.length === depth)) {
+        visited.push(i);
+        output.push(value(i));
+        add("Record " + value(i) + " at depth " + depth + ".", [i], [...visited], format());
+      }
+      const left = i * 2 + 1;
+      const right = left + 1;
+      if (kind === "right-side") {
+        if (!visited.includes(i)) add("Depth " + depth + " already has its rightmost visible node. Explore children.", [i], [...visited], format());
+        visit(right, depth + 1);
+        visit(left, depth + 1);
+        return;
+      }
+      visit(left, depth + 1);
+      if (kind === "inorder") {
+        visited.push(i);
+        output.push(value(i));
+        add("Record " + value(i) + " after its left subtree.", [i], [...visited], format());
+      }
+      visit(right, depth + 1);
+      if (kind === "postorder") {
+        visited.push(i);
+        output.push(value(i));
+        add("Record " + value(i) + " after both subtrees.", [i], [...visited], format());
+      }
+    };
+    if (kind === "bfs" || kind === "zigzag") {
+      let queue = exists(0) ? [0] : [];
+      while (queue.length) {
+        const level = queue;
+        queue = [];
+        for (const i of level) {
+          visited.push(i);
+          for (const child of [i * 2 + 1, i * 2 + 2]) if (exists(child)) queue.push(child);
+          add("Visit " + value(i) + " and enqueue its children, if any.", [i], [...visited],
+            format() + " · Queue: [" + [...level.slice(level.indexOf(i) + 1), ...queue].map(value).join(", ") + "]");
+        }
+        const row = level.map(value);
+        if (kind === "zigzag" && output.length % 2) row.reverse();
+        const reversed = kind === "zigzag" && output.length % 2;
+        output.push(row);
+        add(reversed ? "Record this level from right to left." : "Record the finished level.", [], [...visited], format());
+      }
+    } else {
+      visit(0, 0);
+    }
+    add("Traversal complete.", [], [...visited], format());
+    return frames;
+  }
+
+  const compare = (i, j) => add("Compare " + value(i) + " and " + value(j) + ".", [i, j]);
+  const exchange = (i, j) => {
+    if (i === j) return;
+    swap(i, j);
+    add("Swap indices " + i + " and " + j + ".", [i, j]);
+  };
+  if (kind === "bubble") {
+    for (let end = a.length - 1; end > 0; end--) {
+      let changed = false;
+      for (let i = 0; i < end; i++) {
+        compare(i, i + 1);
+        if (value(i) > value(i + 1)) {
+          exchange(i, i + 1);
+          changed = true;
+        }
+      }
+      if (!changed) {
+        add("No swaps in this pass. The remaining prefix is sorted.");
+        break;
+      }
+    }
+  } else if (kind === "selection") {
+    for (let i = 0; i < a.length - 1; i++) {
+      let min = i;
+      for (let j = i + 1; j < a.length; j++) {
+        compare(min, j);
+        if (value(j) < value(min)) min = j;
+      }
+      add("Minimum of the unsorted suffix is " + value(min) + ".", [min]);
+      exchange(i, min);
+    }
+  } else if (kind === "insertion") {
+    for (let i = 1; i < a.length; i++) {
+      const item = a[i];
+      let j = i;
+      add("Lift " + item.value + " to insert it into the sorted prefix.", [i]);
+      while (j > 0 && value(j - 1) > item.value) {
+        a[j] = a[j - 1];
+        a[j - 1] = null;
+        add("Shift the larger value right into index " + j + ".", [j], [], "Held key: " + item.value);
+        j--;
+      }
+      a[j] = item;
+      add("Place " + item.value + " at index " + j + ".", [j]);
+    }
+  } else if (kind === "merge") {
+    const merge = (lo, hi) => {
+      if (hi - lo < 2) return;
+      const mid = Math.floor((lo + hi) / 2);
+      add("Split [" + lo + ", " + hi + ") at " + mid + ".", [lo, mid]);
+      merge(lo, mid);
+      merge(mid, hi);
+      const left = a.slice(lo, mid);
+      const right = a.slice(mid, hi);
+      let i = 0;
+      let j = 0;
+      for (let k = lo; k < hi; k++) {
+        const takeLeft = j === right.length || (i < left.length && left[i].value <= right[j].value);
+        a[k] = takeLeft ? left[i++] : right[j++];
+        add("Merge from the " + (takeLeft ? "left" : "right") + " buffer into index " + k + ".", [k]);
+      }
+    };
+    merge(0, a.length);
+  } else if (["lomuto", "hoare", "three-way"].includes(kind)) {
+    const sort = (lo, hi) => {
+      if (lo >= hi) return;
+      const pivotIndex = kind === "lomuto" ? hi : Math.floor((lo + hi) / 2);
+      const pivot = value(pivotIndex);
+      add("Pivot " + pivot + " for indices " + lo + " through " + hi + ".", [pivotIndex]);
+      if (kind === "lomuto") {
+        let p = lo;
+        for (let i = lo; i < hi; i++) {
+          add("Compare " + value(i) + " with pivot " + pivot + ".", [i, hi]);
+          if (value(i) <= pivot) exchange(i, p++);
+        }
+        exchange(p, hi);
+        add("Pivot is in its final position at index " + p + ".", [p]);
+        sort(lo, p - 1);
+        sort(p + 1, hi);
+      } else if (kind === "hoare") {
+        let i = lo - 1;
+        let j = hi + 1;
+        while (true) {
+          do { i++; } while (value(i) < pivot);
+          do { j--; } while (value(j) > pivot);
+          add("Pointers stop at indices " + i + " and " + j + ".", [i, j]);
+          if (i >= j) break;
+          exchange(i, j);
+        }
+        add("Split after index " + j + ".", [j]);
+        sort(lo, j);
+        sort(j + 1, hi);
+      } else {
+        let lt = lo;
+        let i = lo;
+        let gt = hi;
+        while (i <= gt) {
+          const current = value(i);
+          add("Compare " + current + " with pivot " + pivot + ".", [i]);
+          if (current < pivot) exchange(lt++, i++);
+          else if (current > pivot) exchange(i, gt--);
+          else i++;
+        }
+        add("Indices " + lt + " through " + gt + " equal the pivot and are complete.", [], a.slice(lt, gt + 1).map((_, i) => lt + i));
+        sort(lo, lt - 1);
+        sort(gt + 1, hi);
+      }
+    };
+    sort(0, a.length - 1);
+  } else if (kind === "heap-sort") {
+    const sift = (root, size) => {
+      while (root * 2 + 1 < size) {
+        let child = root * 2 + 1;
+        if (child + 1 < size) {
+          compare(child, child + 1);
+          if (value(child + 1) > value(child)) child++;
+        }
+        compare(root, child);
+        if (value(root) >= value(child)) break;
+        exchange(root, child);
+        root = child;
+      }
+    };
+    for (let i = Math.floor(a.length / 2) - 1; i >= 0; i--) sift(i, a.length);
+    add("Max-heap built. Its root is the largest item.", a.length ? [0] : []);
+    for (let end = a.length - 1; end > 0; end--) {
+      exchange(0, end);
+      add("Index " + end + " is fixed. Sift the root inside the smaller heap.", [], [end]);
+      sift(0, end);
+    }
+  } else if (a.length) {
+    const input = a.slice();
+    const low = Math.min(...values);
+    const high = Math.max(...values);
+    const counts = Array(high - low + 1).fill(0);
+    for (let i = 0; i < a.length; i++) {
+      counts[value(i) - low]++;
+      add("Count key " + value(i) + ".", [i], [], "Frequencies from " + low + ": " + counts.join(", "));
+    }
+    for (let i = 1; i < counts.length; i++) counts[i] += counts[i - 1];
+    const stable = kind === "counting-stable";
+    a.fill(null);
+    add("Cumulative counts give each key's exclusive end position.", [], [], "Ends from " + low + ": " + counts.join(", "));
+    for (const item of stable ? input.reverse() : input) {
+      const index = --counts[item.value - low];
+      a[index] = item;
+      add("Place key " + item.value + " from original index " + item.index + " at output index " + index + ".", [index]);
+    }
+  }
+  add("Sorting complete. Compare original positions under equal keys to check stability.", [], a.map((_, i) => i));
+  return frames;
+}
+
+const samples = {
+  Search: [
+    ["2, 5, 8, 16, 19, 23, 31", 23],
+    ["-4, 0, 3, 3, 3, 6, 12", 3],
+    ["1, 4, 7, 10, 13", 8]
+  ],
+  Sort: [["5, 2, 5, -1, 3, 2, 0"], ["9, 8, 7, 6, 5, 4"], ["1, 2, 2, 4, 7"]],
+  Tree: [["8, 3, 10, 1, 6, null, 14"], ["8, 3, 10, null, 6"], ["4, 2, 7, 1, 3, 6, 9"]]
+};
+let sampleIndex = 0;
+let frames = [];
+let position = 0;
+let timer = null;
+let loadedGroup = "Search";
+
+function stopPlayback() {
+  if (timer !== null) clearInterval(timer);
+  timer = null;
+  byId("play").textContent = "Play";
+}
+
+function displayFrame() {
+  const stage = byId("stage");
+  const frame = frames[position];
+  if (!frame) return;
+  const cells = make("div", undefined, loadedGroup === "Tree" ? "tree" : "cells");
+  const paintCell = i => {
+    const cell = make("span", undefined, "cell");
+    const item = frame.cells[i];
+    const empty = !item || item.value === null;
+    if (frame.active.includes(i)) cell.classList.add("active");
+    else if (frame.visited.includes(i)) cell.classList.add("visited");
+    cell.append(make("span", empty ? "∅" : String(item.value)));
+    if (loadedGroup === "Sort") cell.append(make("small", empty ? "empty" : "from " + item.index));
+    if (loadedGroup === "Search") cell.append(make("small", "i=" + i));
+    return cell;
+  };
+  if (loadedGroup === "Tree") {
+    for (let start = 0, width = 1; start < frame.cells.length; start += width, width *= 2) {
+      const row = make("div", undefined, "tree-row");
+      for (let i = start; i < Math.min(start + width, frame.cells.length); i++) row.append(paintCell(i));
+      cells.append(row);
+    }
+  } else {
+    frame.cells.forEach((_, i) => cells.append(paintCell(i)));
+  }
+  if (!frame.cells.length) cells.append(make("span", "Empty input", "subtle"));
+  const message = make("p", frame.message);
+  message.id = "trace-message";
+  const live = byId("trace-message");
+  if (live) {
+    stage.firstElementChild.replaceWith(cells);
+    live.textContent = frame.message;
+    byId("trace-extra").textContent = frame.extra;
+  } else {
+    message.setAttribute("aria-live", "polite");
+    const extra = make("div", frame.extra, "subtle");
+    extra.id = "trace-extra";
+    extra.setAttribute("aria-live", "polite");
+    stage.replaceChildren(cells, message, extra);
+  }
+  updateControls();
+}
+
+function updateControls() {
+  byId("prev").disabled = position <= 0;
+  byId("restart").disabled = position <= 0;
+  byId("next").disabled = position >= frames.length - 1;
+  byId("play").disabled = position >= frames.length - 1;
+  byId("step-count").textContent = frames.length ? "Step " + (position + 1) + " of " + frames.length : "";
+}
+
+function configureInputs() {
+  const {group} = algorithms.get(byId("algorithm").value);
+  byId("target-field").hidden = group !== "Search";
+  byId("array-field").classList.toggle("wide", group !== "Search");
+  byId("lab-help").textContent = group === "Tree" ?
+    "Enter up to 15 slots in level order. Use null for a missing node and keep its child slots empty." :
+    group === "Sort" ?
+      "Enter up to 16 comma-separated integers. Each cell shows its original index. Counting sort accepts a range of at most 40 keys." :
+      "Enter up to 16 comma-separated integers. Jump search, binary search, and lower bound need ascending values.";
+}
+
+function loadTrace() {
+  stopPlayback();
+  const kind = byId("algorithm").value;
+  const {group} = algorithms.get(kind);
+  const raw = byId("array").value.trim();
+  const cells = raw ? raw.split(",").map(part => part.trim()) : [];
+  const target = Number(byId("target").value);
+  const isInteger = text => /^-?\d+$/.test(text) && Number.isSafeInteger(Number(text));
+  const values = cells.map(text => text === "null" ? null : Number(text));
+  let error = "";
+  if (cells.length > (group === "Tree" ? 15 : 16)) error = "There are too many input slots for this visualizer.";
+  else if (cells.some(text => !isInteger(text) && !(group === "Tree" && text === "null"))) {
+    error = "Enter comma-separated safe integers" + (group === "Tree" ? " or null." : ".");
+  } else if (group === "Search" && (!byId("target").value || !Number.isSafeInteger(target))) {
+    error = "Enter an integer target.";
+  } else if (group === "Search" && kind !== "linear" && values.some((value, i) => i && value < values[i - 1])) {
+    error = "Sort the input in ascending order before running this search.";
+  } else if (group === "Tree" && values.some((value, i) => value !== null && i && values[Math.floor((i - 1) / 2)] === null)) {
+    error = "A node cannot have a missing parent. Adjust the null slots.";
+  } else if (kind.startsWith("counting") && values.length && Math.max(...values) - Math.min(...values) >= 40) {
+    error = "Counting sort in this visualizer supports a range of at most 40 keys.";
+  }
+  position = 0;
+  loadedGroup = group;
+  if (error) {
+    frames = [];
+    const message = make("p", error, "error");
+    message.setAttribute("role", "alert");
+    byId("stage").replaceChildren(message);
+    updateControls();
+    return;
+  }
+  frames = trace(kind, values, target);
+  displayFrame();
+}
+
+function loadExample() {
+  const {group} = algorithms.get(byId("algorithm").value);
+  const [array, target] = samples[group][sampleIndex];
+  byId("array").value = array;
+  if (group === "Search") byId("target").value = target;
+  loadTrace();
+}
+
+byId("lab-form").addEventListener("submit", event => {
+  event.preventDefault();
+  loadTrace();
+});
+byId("algorithm").addEventListener("change", () => {
+  const {group} = algorithms.get(byId("algorithm").value);
+  configureInputs();
+  if (group !== loadedGroup) {
+    sampleIndex = 0;
+    loadExample();
+  } else {
+    loadTrace();
+  }
+});
+byId("sample").addEventListener("click", () => {
+  sampleIndex = (sampleIndex + 1) % 3;
+  loadExample();
+});
+byId("restart").addEventListener("click", () => {
+  stopPlayback();
+  position = 0;
+  displayFrame();
+});
+byId("prev").addEventListener("click", () => {
+  stopPlayback();
+  position--;
+  displayFrame();
+});
+byId("next").addEventListener("click", () => {
+  stopPlayback();
+  position++;
+  displayFrame();
+});
+byId("play").addEventListener("click", () => {
+  if (timer !== null) {
+    stopPlayback();
+    return;
+  }
+  byId("play").textContent = "Pause";
+  timer = setInterval(() => {
+    position++;
+    if (position >= frames.length - 1) stopPlayback();
+    displayFrame();
+  }, 650);
+});
+configureInputs();
+loadTrace();
+
+const tables = [
+  {
+    name: "Sorting tradeoffs", headers: ["Algorithm", "Best", "Average", "Worst", "Extra space", "Stable?"],
+    rows: [
+      ["bubble", "n", "n²", "n²", "1", "Yes"],
+      ["selection", "n²", "n²", "n²", "1", "No"],
+      ["insertion", "n", "n²", "n²", "1", "Yes"],
+      ["merge", "n log n", "n log n", "n log n", "n", "Yes"],
+      ["lomuto", "n log n", "n log n", "n²", "log n avg, n worst", "No"],
+      ["hoare", "n log n", "n log n", "n²", "log n avg, n worst", "No"],
+      ["three-way", "n (all equal)", "n log n", "n²", "log n avg, n worst", "No"],
+      ["heap-sort", "n (all equal)", "n log n", "n log n", "1", "No"],
+      ["counting", "n+k", "n+k", "n+k", "k", "Key-only"],
+      ["counting-unstable", "n+k", "n+k", "n+k", "n+k", "No"],
+      ["counting-stable", "n+k", "n+k", "n+k", "n+k", "Yes"],
+      ["radix", "n+b (one pass)", "d(n+b)", "d(n+b)", "n+b", "Yes"],
+      ["bucket", "n", "n (uniform)", "n²", "n", "Yes here"],
+      ["shell", "n log n", "Gap-dependent", "n²", "1", "No"]
+    ]
+  },
+  {
+    name: "Pick a data structure", headers: ["Topic", "What you need", "Useful cost"],
+    rows: [
+      ["arrays", "Random indexing", "O(1) access"],
+      ["linked", "Splice at a known position with required references", "O(1) link updates"],
+      ["stack", "Process most recent first", "O(1) amortized push / pop with list"],
+      ["queue", "Process earliest first", "O(1) enqueue / dequeue with deque"],
+      ["hash", "Look up arbitrary keys quickly", "O(1) expected, O(n) worst"],
+      ["bst", "Keep keys ordered", "O(log n) lookup in a balanced BST"],
+      ["heaps", "Repeatedly remove an extreme", "O(log n) removal"],
+      ["trie", "Find words sharing a prefix", "O(L) to find the prefix, plus enumeration"],
+      ["graphs", "Represent neighbors in a sparse graph", "O(V+E) adjacency list space"],
+      ["dsu", "Track components as edges are added", "O(α(n)) amortized union/find"]
+    ]
+  }
+];
+for (const {name, headers, rows} of tables) {
+  const heading = make("h3", name);
+  heading.id = name.toLowerCase().replaceAll(" ", "-");
+  const scroll = make("div", undefined, "matrix");
+  scroll.tabIndex = 0;
+  scroll.setAttribute("role", "region");
+  scroll.setAttribute("aria-labelledby", heading.id);
+  const table = make("table");
+  table.setAttribute("aria-labelledby", heading.id);
+  const head = table.createTHead().insertRow();
+  for (const label of headers) {
+    const cell = make("th", label);
+    cell.scope = "col";
+    head.append(cell);
+  }
+  const body = table.createTBody();
+  for (const [topic, ...data] of rows) {
+    const row = body.insertRow();
+    const link = make("a", lessons.find(lesson => lesson.id === topic).title);
+    link.href = "#topic-" + topic;
+    row.insertCell().append(link);
+    for (const value of data) row.insertCell().textContent = value;
+  }
+  scroll.append(table);
+  byId("tables").append(heading, scroll);
+  if (name === "Sorting tradeoffs") {
+    byId("tables").append(make("p", "Entries use Big O. k is the integer key range, d is the digit count, and b is the radix base. Quicksort average bounds assume ordinary random-order inputs with distinct keys.", "subtle"));
+  }
+}
+
+const questions = [
+  ["Which search is a good default for one query on an unsorted array?", ["Jump search", "Binary search", "Linear search"], 2, "Linear search can scan the array as given in O(n). Sorting first costs extra."],
+  ["What does lower_bound([1, 4, 4, 7], 4) return?", ["1", "2", "3"], 0, "Lower bound returns the first index whose value is at least the target."],
+  ["Which change can break merge sort stability?", ["Copying into an output buffer", "Taking the right record first on ties", "Splitting into two uneven halves"], 1, "A record from the left half appeared earlier in the input, so it must win equal-key comparisons."],
+  ["Hoare partition returns j. Which ranges are sorted next?", ["[lo, j−1] and [j+1, hi]", "[lo, j] and [j+1, hi]", "[lo, j] and [j, hi]"], 1, "Hoare returns a partition boundary. Lomuto returns a pivot index that you skip."],
+  ["How do you preserve ties when counting sort uses decrementing exclusive ends?", ["Scan the input from right to left", "Scan the input from left to right", "Reset each end after every write"], 0, "The last equal-key input record goes into the last output slot for that key."],
+  ["Why do open-addressed tables use tombstones?", ["They preserve probe paths after deletion", "They prevent any key from colliding", "They store a separate linked list"], 0, "Deleting a slot as if it had never been used could stop a lookup before it reaches a displaced key."],
+  ["Which structure gives the smallest value in a changing set in O(1) peek time?", ["Unsorted linked list", "Ordinary queue", "Min-heap"], 2, "The smallest value is always at the heap root. Removal is O(log n)."],
+  ["Which traversal finds shortest paths by edge count in an unweighted graph?", ["BFS", "Preorder DFS", "Postorder DFS"], 0, "BFS explores all vertices at distance d before vertices at distance d+1."],
+  ["What is the right side view of root 8 with children 3 and 10, where only 3 has a child 6?", ["[8, 10]", "[8, 10, 6]", "[8, 3, 6]"], 1, "The right side view takes one node per depth. Node 6 is alone at depth 2."],
+  ["Which walk of a distinct-key BST yields its keys in ascending order?", ["Postorder", "Level order", "Inorder"], 2, "Inorder visits the smaller subtree, the node, and then the larger subtree."],
+  ["What handles an exact subarray sum when inputs can be negative?", ["A window that always shrinks if the sum is too big", "Prefix sums and a frequency map", "Binary search on the unsorted array"], 1, "Each previous prefix equal to current prefix − target ends a valid subtraction."],
+  ["Why do all pops in a next-greater-element monotonic stack total O(n)?", ["There can be only one pop per loop iteration", "Each index is pushed and popped at most once", "The stack always stores at most two indices"], 1, "A single iteration can pop many items. Each item can be removed only once across the entire loop."]
+];
+let questionIndex = 0;
+let score = 0;
+
+function renderQuestion() {
+  const drill = byId("drill");
+  if (questionIndex === questions.length) {
+    const retry = make("button", "Try again", "primary");
+    retry.addEventListener("click", () => {
+      questionIndex = score = 0;
+      renderQuestion();
+      byId("drill").querySelector("input").focus();
+    });
+    drill.replaceChildren(make("h3", "Quiz complete"), make("p", score + " of " + questions.length + " correct."), retry);
+    retry.focus();
+    return;
+  }
+  const [question, choices, correct, explanation] = questions[questionIndex];
+  const form = make("form");
+  const field = make("fieldset");
+  field.append(make("legend", question));
+  for (const [index, choice] of choices.entries()) {
+    const label = make("label");
+    const input = make("input");
+    input.type = "radio";
+    input.name = "answer";
+    input.value = index;
+    input.required = true;
+    label.append(input, choice);
+    field.append(label);
+  }
+  const check = make("button", "Check answer", "primary");
+  const next = make("button", questionIndex + 1 === questions.length ? "Show score" : "Next question");
+  next.type = "button";
+  next.hidden = true;
+  const feedback = make("p", "", "feedback");
+  feedback.setAttribute("role", "status");
+  const controls = make("div", undefined, "controls");
+  controls.append(check, next);
+  form.append(field, controls, feedback);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (check.disabled) return;
+    const selected = Number(new FormData(form).get("answer"));
+    const right = selected === correct;
+    if (right) score++;
+    feedback.textContent = (right ? "Correct. " : "Answer: " + choices[correct] + ". ") + explanation;
+    field.disabled = true;
+    check.disabled = true;
+    next.hidden = false;
+    next.focus();
+  });
+  next.addEventListener("click", () => {
+    questionIndex++;
+    renderQuestion();
+    drill.querySelector("input")?.focus();
+  });
+  drill.replaceChildren(make("p", "Question " + (questionIndex + 1) + " of " + questions.length, "subtle"), form);
+}
+renderQuestion();
+
+const exercises = [
+  ["First and last position · #34", "Given a sorted array, find the first and last index of a target in O(log n). Return [-1, -1] if absent.", "Find its lower and upper bounds. Verify lower < n and a[lower] == target, then return [lower, upper − 1]. Try an empty array and an array of all equal keys.", "bounds"],
+  ["Sort colors · #75", "Rearrange an array of 0s, 1s, and 2s in-place in one pass.", "Maintain [0, low) of zeros, [low, i) of ones, and (high, end] of twos. After swapping a 2 to high, inspect the incoming value before advancing i.", "three-way"],
+  ["Reverse linked list · #206", "Reverse a singly linked list and return the new head.", "Keep previous, current, and next. Save next before overwriting current.next. Dry-run an empty list and a two-node list.", "linked"],
+  ["Validate BST · #98", "Determine whether a binary tree satisfies the global BST ordering invariant with distinct keys.", "Carry an exclusive lower and upper bound down the recursion. Tighten the upper bound on a left edge and the lower bound on a right edge.", "bst"],
+  ["Binary tree traversal set · #94, #102, #103, #144, #145, #199", "Implement inorder, level order, zigzag, preorder, postorder, and right side view. Use the tree visualizer to dry-run a sparse tree.", "Use traversal timing for the three DFS orders. Snapshot the queue length for BFS layers. For #199, use the last left-to-right BFS node in each layer.", "orders"],
+  ["Number of islands · #200", "Count connected land components in a rectangular grid with four-directional adjacency.", "Scan the grid. Start a flood fill for each unvisited land cell, mark its component, and increment the total. Time is O(rows × columns).", "dfs"],
+  ["Daily temperatures · #739", "For each day, return how long until a strictly warmer day, or zero if none exists.", "Keep a stack of unresolved indices. A warmer temperature solves the days it pops. Equal temperatures stay unresolved.", "monostack"],
+  ["Last Stone Weight · #1046", "Repeatedly smash the heaviest two stones and return the final weight or zero.", "Pop twice from a max-heap and push the difference if nonzero. Handle empty heaps and equal stones.", "stones"],
+  ["Longest substring without repeats · #3", "Return the maximum length of a contiguous substring containing distinct characters.", "Track last-seen indices. Move left to max(left, last[char] + 1) so the window never expands backward.", "sliding"],
+  ["Subarray sum equals K · #560", "Count all contiguous subarrays summing to K. Values may be negative.", "For each current prefix, add the frequency of current−K before recording the current prefix. Seed prefix 0 with count 1.", "prefix"]
+];
+for (const [title, prompt, solution, topic] of exercises) {
+  const details = make("details", undefined, "exercise");
+  const reveal = make("details");
+  const link = make("a", "Review the lesson");
+  link.href = "#topic-" + topic;
+  reveal.append(make("summary", "Show solution approach"), make("p", solution), link);
+  details.append(make("summary", title), make("p", prompt), reveal);
+  byId("exercises").append(details);
+}
+
+</script>
+</body></html>
